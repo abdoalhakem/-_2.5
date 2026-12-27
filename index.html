@@ -1,0 +1,71 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ENG MOHAMED OSMAN - رحلة الجيزة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--r:linear-gradient(90deg,#f33,#f90,#fe0,#2d5,#0cf,#55f,#c4f,#f33)}
+*{box-sizing:border-box}body{margin:0;background:#07060f;color:#fff;font-family:Cairo,sans-serif;padding:22px 14px 70px;text-align:center}
+body:before,body:after{content:"";position:fixed;left:0;right:0;height:7px;background:var(--r);background-size:200%;animation:g 4s linear infinite;box-shadow:0 0 28px 8px #c4f8;z-index:9}
+body:before{top:0}body:after{bottom:0;box-shadow:0 0 28px 8px #0cf8}
+@keyframes g{to{background-position:200%}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+h1{background:var(--r);background-size:200%;animation:g 6s linear infinite;-webkit-background-clip:text;color:transparent;font-weight:900;margin:8px}
+main{max-width:520px;margin:auto}
+.box,fieldset,.num{border:2px solid transparent;border-radius:16px;background:linear-gradient(#121022,#121022) padding-box,var(--r) border-box;padding:14px;margin:12px 0}
+input,select,textarea,button{width:100%;font:inherit;padding:10px;margin:6px 0;border-radius:10px;border:1px solid #555;background:#0b0a18;color:#fff}
+button{cursor:pointer;font-weight:700;border-color:#0cf}button.on{background:#fff;color:#000}
+.row{display:flex;gap:8px}[hidden]{display:none!important}.card{text-align:right;border-bottom:1px solid #444;padding:8px;overflow-wrap:anywhere}a{color:#6df}
+.dev{max-width:310px;margin:18px auto;padding:10px;font-size:14px}.dev .row{align-items:center;justify-content:center}.dev b{flex:1}.dev button{width:auto;padding:3px 10px;margin:3px 0}
+</style></head><body>
+<h1>𝑬𝑵𝑮 𝑴𝑶𝑯𝑨𝑴𝑬𝑫 𝑶𝑺𝑴𝑨𝑵 𖠏</h1>
+<div>المطور عٰٓبٰډ𓅛وٛꪆأإ أإݪـحَ͡حـᬼ🥂❀⃟ـإڪكمٛ</div>
+<main>
+<div class="row"><button class="tab on" data-p="group">الجروب</button><button class="tab" data-p="trip">الرحلة</button><button class="tab" data-p="admin">الإدارة</button></div>
+
+<section id="group"><form class="box" data-type="group">
+<h2>الإضافة في الجروب</h2>
+<select name="group" required><option value="">اختار الجروب</option><option>جروب الولاد</option><option>جروب البنات</option></select>
+<input name="name" placeholder="الاسم رباعي" required pattern="\s*\S+(\s+\S+){3,}\s*">
+<input name="phone" type="tel" placeholder="رقم الموبايل" required pattern="01[0-9]{9}">
+<button>ابعت طلب الإضافة</button></form></section>
+
+<section id="trip" hidden>
+<div class="num">إنستا باي: <b>01070533271</b><div class="row"><button data-copy="01070533271">نسخ</button><button data-call="01070533271">اتصال</button></div></div>
+<div class="num">كاش: <b>01116452967</b><div class="row"><button data-copy="01116452967">نسخ</button><button data-call="01116452967">اتصال</button></div></div>
+<form class="box" data-type="trip"><h2>حجز رحلة الجيزة</h2>
+<input name="name" placeholder="اسمك" required>
+<input name="area" placeholder="المنطقة / البلد" required>
+<select name="pay" id="pay" required><option value="">طريقة الدفع</option><option>كاش</option><option>انستا باي</option><option>فيزا / ماستر</option><option>نقدي</option></select>
+<fieldset id="tr"><input name="from" type="tel" placeholder="الرقم اللي حولت منه" required pattern="01[0-9]{9}"><input name="op" placeholder="اسم العملية" required><label>📷 حط هنا اسكرين التحويل<input type="file" id="shot" accept="image/*" required></label></fieldset>
+<fieldset id="nq" hidden disabled><input name="amount" type="number" min="1" placeholder="دفعت كام" required><input name="phone" type="tel" placeholder="رقمك" required pattern="01[0-9]{9}"></fieldset>
+<textarea name="note" placeholder="الوصف: اكتب اللي انت عايزه"></textarea>
+<button>ابعت الحجز</button></form></section>
+
+<section id="admin" hidden>
+<form class="box" id="login"><h2>لوحة الإدارة</h2><input id="u" placeholder="اسم المستخدم" required><input id="pw" type="password" placeholder="الباسورد" required><button>دخول</button></form>
+<div id="list"></div></section>
+
+<div class="box dev">للتواصل مع المطور لو حابب تعمل موقع زي ده<div class="row"><b>01028635601</b><button data-copy="01028635601">نسخ</button><button data-call="01028635601">اتصال</button></div><div class="row"><b>01214482623</b><button data-copy="01214482623">نسخ</button><button data-call="01214482623">اتصال</button></div></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script>
+const API="حط_رابط_Apps_Script_هنا";
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const send=async d=>{if(!API.startsWith("https://"))throw Error("الموقع لسه مش متوصل: حط رابط Apps Script في index.html");const r=await(await fetch(API,{method:"POST",body:JSON.stringify(d)})).json();if(!r.ok)throw Error(r.error);return r};
+$$(".tab").forEach(b=>b.onclick=()=>{$$(".tab").forEach(x=>x.classList.toggle("on",x==b));$$("section").forEach(s=>s.hidden=s.id!=b.dataset.p)});
+$$("[data-copy]").forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copy).then(()=>b.textContent="اتنسخ"));
+$$("[data-call]").forEach(b=>b.onclick=()=>location.href="tel:"+b.dataset.call);
+$("#pay").onchange=e=>{const v=e.target.value;for(const[id,on]of[["#tr",v!="نقدي"],["#nq",v=="نقدي"]]){$(id).hidden=$(id).disabled=!on}};
+const digits=t=>t.replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/\D/g,"");
+async function image(file){const i=await createImageBitmap(file),k=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.85)}
+$$("form[data-type]").forEach(f=>f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector("button"),t=b.textContent;b.disabled=true;b.textContent="استنى...";
+try{const d=Object.fromEntries(new FormData(f));d.action="add";d.type=f.dataset.type;
+if(d.from){d.shot=await image($("#shot").files[0]);const{data}=await Tesseract.recognize(d.shot,"eng");if(!digits(data.text).includes(d.from.slice(1)))throw Error("الرقم اللي حولت منه مش ظاهر في الاسكرين")}
+await send(d);alert("اتبعت للإدارة ✅");f.reset();if(d.type=="trip"){$("#tr").hidden=$("#tr").disabled=false;$("#nq").hidden=$("#nq").disabled=true}}
+catch(x){alert("متبعتش: "+x.message)}b.disabled=false;b.textContent=t});
+const L={group:"الجروب",name:"الاسم",phone:"الرقم",area:"المنطقة",pay:"الدفع",from:"حول من",op:"العملية",amount:"المبلغ",note:"الوصف",shot:"الاسكرين"};
+let auth,count;
+async function load(){const{rows}=await send({action:"list",...auth});
+if(count!=null&&rows.length>count){if(window.Notification&&Notification.permission=="granted")new Notification("طلب جديد، اذهب إلى الإدارة");else alert("طلب جديد، اذهب إلى الإدارة")}count=rows.length;
+const box=$("#list");box.textContent="";
+for(const[title,test]of[["الإضافة في الجروب",r=>r.type=="group"],["الرحلة",r=>r.type=="trip"&&r.pay!="نقدي"],["الدفع النقدي",r=>r.pay=="نقدي"]]){const s=document.createElement("div");s.className="box";const rs=rows.filter(test);s.innerHTML="<h3></h3>";s.firstChild.textContent=title+" ("+rs.length+")";
+for(const r of rs.reverse()){const c=document.createElement("div");c.className="card";for(const k in L)if(r[k]){const p=document.createElement("div");if(k=="shot"&&r[k].startsWith("https://")){const a=document.createElement("a");a.href=r[k];a.target="_blank";a.textContent="افتح الاسكرين";p.append(a)}else p.textContent=L[k]+": "+r[k];c.append(p)}s.append(c)}box.append(s)}}
+$("#login").onsubmit=async e=>{e.preventDefault();auth={user:$("#u").value.trim(),pass:$("#pw").value};try{window.Notification&&Notification.requestPermission();await load();$("#login").hidden=true;setInterval(()=>load().catch(()=>{}),30000)}catch(x){alert(x.message)}};
+</script></body></html>
