@@ -1,4 +1,4 @@
-const USER='eng mohamed osman', PASS='01116452967';
+const USER='eng mohamed osman', PASS='357159';
 const COLS=['date','type','group','name','phone','area','pay','from','op','amount','note','shot'];
 function doPost(e){
   try{
