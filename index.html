@@ -45,7 +45,6 @@ button{cursor:pointer;font-weight:700;border-color:#0cf}button.on{background:#ff
 <div class="box dev">للتواصل مع المطور لو حابب تعمل موقع زي ده<div class="row"><b>01028635601</b><button data-copy="01028635601">نسخ</button><button data-call="01028635601">اتصال</button></div><div class="row"><b>01214482623</b><button data-copy="01214482623">نسخ</button><button data-call="01214482623">اتصال</button></div></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
-<script>
 const API="https://script.google.com/macros/s/AKfycbzINw-GA1WRxG9N8ruywv5Da9ZjD86PHUSGGZm2QroTrrqOqXoR1lKnWUlptGE5EDe0EQ/exec";
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const send=async d=>{if(!API.startsWith("https://"))throw Error("الموقع لسه مش متوصل: حط رابط Apps Script في index.html");const r=await(await fetch(API,{method:"POST",body:JSON.stringify(d)})).json();if(!r.ok)throw Error(r.error);return r};
